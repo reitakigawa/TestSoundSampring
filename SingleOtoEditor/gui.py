@@ -169,8 +169,9 @@ class MainWindow(QMainWindow):
         if wav_path.exists():
             wav_path.unlink()
         self.entries.pop(row)
+        save_oto_ini(self.folder, self.entries)
         self.populate_table()
-        self.status.setText(f"削除しました: {entry.wav_name}")
+        self.status.setText(f"削除しました: {entry.wav_name} / oto.iniからも削除しました")
 
     def save(self) -> None:
         if self.folder is None:
